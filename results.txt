@@ -1,0 +1,9 @@
+Giant Testing Results
+Exact Accuracy | Log-Loss | Macro-Precision | Macro-Recall
+  0.3340 |      1.8190 |     0.0418 |    0.0686
+Prince Testing Results
+Exact Accuracy | Log-Loss | Macro-Precision | Macro-Recall
+  0.3411 |      1.8008 |     0.1601 |    0.0753
+Princess Testing Results
+Exact Accuracy | Log-Loss | Macro-Precision | Macro-Recall
+  0.3761 |      1.7108 |     0.1852 |    0.0978
