@@ -17,6 +17,7 @@ from sklearn.metrics import (
     auc,
     log_loss
 )
+from sklearn.metrics import accuracy_score, log_loss, precision_score, recall_score
 import matplotlib.pyplot as plt
 from sklearn.utils.class_weight import compute_class_weight
 
@@ -68,9 +69,13 @@ def evaluate_16class_grid(model, X_test_scaled, Y_test):
 
   y_true_win = np.isin(y_true, win_classes).astype(int)
   y_pred_win = np.isin(y_pred, win_classes).astype(int)
-
-  print("\n--- DERIVED MACRO WIN/LOSS ACCURACY ---")
-  print(f"Win/Loss Accuracy: {accuracy_score(y_true_win, y_pred_win):.4f}")
+  acc = accuracy_score(y_true, y_pred)
+  macro_prec = precision_score(y_true, y_pred, average="macro", zero_division=0)
+  macro_rec = recall_score(y_true, y_pred, average="macro", zero_division=0)
+  with open("results.txt", "a", encoding="utf-8") as file:
+    file.write("Barbarian Testing Results\n")
+    file.write(f"Exact Accuracy | Win/Loss Accuracy | Macro-Precision | Macro-Recall\n")
+    file.write(f"{acc:>8.4f} | {accuracy_score(y_true_win, y_pred_win):>11.4f} | {macro_prec:>10.4f} | {macro_rec:>9.4f}\n")
 
   return cm_df
 
@@ -129,7 +134,7 @@ print("Begin Training")
 
 # Pass into model
 model = LogisticRegression(
-    solver='lbfgs', max_iter=1000, class_weight="balanced"
+    solver='lbfgs', max_iter=1000
 )
 '''''
 non_tie_mask = (Y_train != 0)
@@ -167,5 +172,6 @@ print(X_test.shape, y_test.shape)
 X_test_scaled = scaler_x.transform(X_test.reshape(-1,1))
 print("Testing Results")
 evaluate_16class_grid(model, X_test_scaled, Y_test)
+
 
 generate_report_visuals_16class(model, X_test_scaled, Y_test)

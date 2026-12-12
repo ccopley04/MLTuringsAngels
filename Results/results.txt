@@ -7,3 +7,9 @@ Exact Accuracy | Log-Loss | Macro-Precision | Macro-Recall
 Princess Testing Results
 Exact Accuracy | Log-Loss | Macro-Precision | Macro-Recall
   0.3761 |      1.7108 |     0.1852 |    0.0978
+Barbarian Testing Results
+Exact Accuracy | Win/Loss Accuracy | Macro-Precision | Macro-Recall
+  0.0533 |      0.7448 |     0.1141 |    0.1252
+Barbarian Testing Results
+Exact Accuracy | Win/Loss Accuracy | Macro-Precision | Macro-Recall
+  0.5884 |      0.9642 |     0.0736 |    0.1205
