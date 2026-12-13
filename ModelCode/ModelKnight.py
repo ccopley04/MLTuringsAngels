@@ -2,7 +2,7 @@ import joblib
 from sklearn.cluster import KMeans
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from DataParser import DataParser
+from DataParsing.DataParser import DataParser
 import numpy as np
 
 

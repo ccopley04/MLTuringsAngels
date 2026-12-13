@@ -4,7 +4,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from sklearn.metrics import accuracy_score, log_loss, precision_score, recall_score
 from sklearn.neural_network import MLPClassifier
-from DataParser import DataParser
+from DataParsing.DataParser import DataParser
 
 
 def build_multihot_csr(card_ids_16, card_to_idx):

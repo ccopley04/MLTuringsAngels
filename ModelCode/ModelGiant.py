@@ -7,7 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from DataParser import DataParser
+from DataParsing.DataParser import DataParser
 from sklearn.metrics import accuracy_score, log_loss, precision_score, recall_score
 percent_for_train = 0.8
 parser = DataParser(Trophies=True, Features=True)
